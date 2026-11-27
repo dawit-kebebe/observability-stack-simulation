@@ -1,0 +1,3 @@
+k3s/.k3sconfig*
+ubuntu/certificates
+ubuntu/certificates/*

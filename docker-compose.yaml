@@ -1,0 +1,55 @@
+services:
+  k3s:
+    build: ./k3s
+    # image: rancher/k3s:latest
+    command:
+      - server
+      - --tls-san=k3s
+      - --write-kubeconfig=/kube-shared/k3s.yaml
+      - --write-kubeconfig-mode=644
+    privileged: true
+    tmpfs:
+      - /run
+      - /var/run
+    environment:
+      - K3S_TOKEN=9xiIBRtSjRcMI7XaW1th5gWGIiKhsFbKNg==
+    volumes:
+      - ./k3s/registries.yaml:/etc/rancher/k3s/registries.yaml:ro
+      - ./k3s/.k3sconfig:/var/lib/rancher/k3s
+      - shared-volume:/kube-shared
+    networks:
+      - kubernetes
+    ports:
+      - "8080:8080" #employee server
+      - "8081:8081" #sim sales server
+      - "6443:6443" #kubernetes api
+
+  zot:
+    build:
+      context: ./zot
+      args:
+        ZOT_USERNAME: "johndoe"
+        ZOT_PASSWORD: "johndoe123"
+    ports:
+      - "5000:5000"
+    networks:
+      - kubernetes
+  ubuntu:
+    build:
+      context: ./ubuntu
+    volumes:
+      - ./ubuntu/projects:/projects
+      - ./ubuntu/certificates:/certificates
+      - shared-volume:/kube-shared
+    networks:
+      - kubernetes
+    environment:
+      ZOT_USERNAME: "johndoe"
+      ZOT_PASSWORD: "johndoe123"
+
+networks:
+  kubernetes:
+    driver: bridge
+
+volumes:
+  shared-volume:

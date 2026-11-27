@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Abebe Bikila",
+    "role": "Platform Engineer",
+    "department": "OSS",
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Selamawit Tadesse",
+    "role": "Backend Architect",
+    "department": "Core Systems",
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Yonas Mekonnen",
+    "role": "QA Lead",
+    "department": "Operations",
+    "active": false
+  },
+  {
+    "id": 4,
+    "name": "Hanna Girma",
+    "role": "Site Reliability Engineer",
+    "department": "Infrastructure",
+    "active": true
+  },
+  {
+    "id": 5,
+    "name": "Dawit Bekele",
+    "role": "DevOps Engineer",
+    "department": "OSS",
+    "active": true
+  },
+  {
+    "id": 6,
+    "name": "Tigist Hailu",
+    "role": "Frontend Engineer",
+    "department": "Digital Channels",
+    "active": true
+  },
+  {
+    "id": 7,
+    "name": "Bereket Alemu",
+    "role": "Security Analyst",
+    "department": "Core Systems",
+    "active": true
+  },
+  {
+    "id": 8,
+    "name": "Meron Tesfaye",
+    "role": "Release Manager",
+    "department": "Operations",
+    "active": false
+  },
+  {
+    "id": 9,
+    "name": "Yohannes Lemma",
+    "role": "Database Administrator",
+    "department": "Infrastructure",
+    "active": true
+  },
+  {
+    "id": 10,
+    "name": "Rahel Demissie",
+    "role": "Integration Engineer",
+    "department": "OSS",
+    "active": true
+  }
+]

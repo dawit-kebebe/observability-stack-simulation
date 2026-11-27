@@ -1,0 +1,30 @@
+services:
+  employee-server:
+    build:
+      context: ./employees
+      dockerfile: Dockerfile
+      args:
+        APP_CLASS: EmployeeServer
+        DATA_FILE: employees.json
+        PORT: "8080"
+    image: localhost:5000/employee-server:latest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # volumes:
+    #   - ./employees.json:/app/data/employees.json
+
+  sim-sales-server:
+    build:
+      context: ./subscribers-identity-module-sells
+      dockerfile: Dockerfile
+      args:
+        APP_CLASS: SimSalesServer
+        DATA_FILE: sim_sales.json
+        PORT: "8081"
+    image: localhost:5000/sim-sales-server:latest
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+    # volumes:
+    #   - ./sim_sales.json:/app/data/sim_sales.json

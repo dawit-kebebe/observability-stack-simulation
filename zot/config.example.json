@@ -1,0 +1,38 @@
+{
+  "distSpecVersion": "1.1.1",
+  "storage": {
+    "rootDirectory": "/tmp/zot",
+    "dedupe": true,
+    "hydrateBlobOnRead": false
+  },
+  "http": {
+    "address": "127.0.0.1",
+    "port": "8080",
+    "realm": "zot",
+    "tls": {
+      "cert": "test/data/server.cert",
+      "key": "test/data/server.key"
+    },
+    "auth": {
+      "ldap": {
+        "address": "ldap.example.org",
+        "port": 389,
+        "startTLS": false,
+        "baseDN": "ou=Users,dc=example,dc=org",
+        "userAttribute": "uid",
+        "credentialsFile": "examples/config-ldap-credentials.json",
+        "skipVerify": false,
+        "subtreeSearch": true
+      },
+      "htpasswd": {
+        "path": "test/data/htpasswd"
+      },
+      "failDelay": 5
+    }
+  },
+  "log": {
+    "level": "debug",
+    "output": "/tmp/zot.log",
+    "audit": "/tmp/zot-audit.log"
+  }
+}

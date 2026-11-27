@@ -1,0 +1,60 @@
+{
+    "distSpecVersion": "1.0.1",
+    "storage": {
+        "dedupe": true,
+        "gc": true,
+        "gcDelay": "1h",
+        "gcInterval": "6h",
+        "rootDirectory": "/data/zot/"
+    },
+    "http": {
+        "address": "0.0.0.0",
+        "port": "5000",
+        "realm": "zot",
+        "auth": {
+            "htpasswd": {
+                "path": "/etc/zot/htpasswd"
+            },
+            "failDelay": 5
+        }
+    },
+    "log": {
+        "level": "debug",
+        "output": "/var/log/zot/zot.log",
+        "audit": "/var/log/zot/zot-audit.log"
+    },
+    "extensions": {
+        "search": {
+            "enable": true,
+            "cve": {
+                "updateInterval": "24h"
+            }
+        },
+        "sync": {
+            "enable": false,
+            "registries": [
+                {
+                    "urls": [
+                        "https://mirror.gcr.io/library"
+                    ],
+                    "onDemand": true,
+                    "maxRetries": 3,
+                    "retryDelay": "5m",
+                    "pollInterval": "6h"
+                },
+                {
+                    "urls": [
+                        "https://docker.io/library"
+                    ],
+                    "onDemand": true
+                }
+            ]
+        },
+        "scrub": {
+            "interval": "24h"
+        },
+        "ui": {
+            "enable": true
+        }
+    }
+}

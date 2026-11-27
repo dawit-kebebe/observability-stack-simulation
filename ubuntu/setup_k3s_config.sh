@@ -1,0 +1,1 @@
+until [ -f /kube-shared/k3s.yaml ]; do sleep 1; done && mkdir -p ~/.kube && cp /kube-shared/k3s.yaml ~/.kube/config && chmod 600 ~/.kube/config && sed -i 's|https://127.0.0.1:6443|https://k3s:6443|g' ~/.kube/config

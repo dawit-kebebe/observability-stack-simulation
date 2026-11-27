@@ -1,0 +1,4 @@
+.venv/
+*.class
+target/
+.git/

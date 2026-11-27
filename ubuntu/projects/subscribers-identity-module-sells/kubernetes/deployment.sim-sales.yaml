@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: subscribers-identity-module-sells-deployment
+  labels:
+    app: subscribers-identity-module-sells
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: subscribers-identity-module-sells
+  template:
+    metadata:
+      labels:
+        app: subscribers-identity-module-sells
+    spec:
+      containers:
+      - name: subscribers-identity-module-sells
+        image: zot:5000/sim-sales-server:latest
+        ports:
+        - containerPort: 8081
+
