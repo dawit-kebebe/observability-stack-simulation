@@ -3,6 +3,7 @@ kind: Service
 metadata:
   name: subscribers-identity-module-sells-service
 spec:
+  type: LoadBalancer
   selector:
     app: subscribers-identity-module-sells
   ports:

@@ -32,6 +32,8 @@ services:
         ZOT_PASSWORD: "johndoe123"
     ports:
       - "5000:5000"
+    volumes:
+      - zot_data:/var/lib/registry
     networks:
       - kubernetes
   ubuntu:
@@ -53,3 +55,4 @@ networks:
 
 volumes:
   shared-volume:
+  zot_data:
