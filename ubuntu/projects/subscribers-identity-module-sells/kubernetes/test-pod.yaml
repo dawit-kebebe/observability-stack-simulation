@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+  namespace: observable-services
+spec:
+  containers:
+    - name: sim-sells-container
+      image: zot:5000/sim-sales-server:latest
+      ports:
+        - containerPort: 8081
